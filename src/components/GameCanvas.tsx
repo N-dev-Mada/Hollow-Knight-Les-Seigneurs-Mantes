@@ -200,7 +200,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({ engine, isPaused, isModa
         ref={canvasRef}
         width={CANVAS_WIDTH}
         height={CANVAS_HEIGHT}
-        className="w-full h-full max-w-full max-h-full aspect-video object-contain shadow-2xl block"
+        className="w-full h-full max-w-full max-h-full object-contain shadow-2xl block"
       />
     </div>
   );

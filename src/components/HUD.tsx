@@ -46,20 +46,20 @@ export const HUD: React.FC<HUDProps> = ({
   const canHeal = health < MAX_PLAYER_HEALTH && soul >= SOUL_COST_HEAL;
 
   return (
-    <div className="absolute inset-0 pointer-events-none select-none z-20 flex flex-col justify-between p-4 sm:p-6">
+    <div className="absolute inset-0 pointer-events-none select-none z-20 flex flex-col justify-between p-2 sm:p-4 md:p-6 short:p-2">
       {/* Toast Notification (Gamepad connect/disconnect) */}
       {gamepadToast && (
-        <div className="absolute top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none px-4 py-2 rounded bg-slate-950/95 border border-amber-500/70 shadow-[0_4px_24px_rgba(0,0,0,0.85)] flex items-center gap-2.5 text-xs text-amber-200 font-cinzel animate-fade-in tracking-wider">
+        <div className="absolute top-16 sm:top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none px-4 py-2 rounded bg-slate-950/95 border border-amber-500/70 shadow-[0_4px_24px_rgba(0,0,0,0.85)] flex items-center gap-2.5 text-xs text-amber-200 font-cinzel animate-fade-in tracking-wider">
           <Gamepad2 size={16} className="text-amber-400 shrink-0" />
           <span>{gamepadToast}</span>
         </div>
       )}
       {/* Top Bar: Masks, Soul Vessel & Boss Health */}
-      <div className="flex items-start justify-between w-full">
+      <div className="flex flex-wrap sm:flex-nowrap items-start justify-between gap-y-2 gap-x-2 w-full">
         {/* Left: Soul Vessel & Health Masks */}
-        <div className="flex items-center gap-3">
+        <div className="order-1 flex items-center gap-2 sm:gap-3">
           {/* Soul Vessel (circular/curved vessel) */}
-          <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-slate-700 bg-slate-950/80 p-1 shadow-lg shadow-black/60 flex items-center justify-center">
+          <div className="relative w-10 h-10 sm:w-14 sm:h-14 md:w-16 md:h-16 short:w-11 short:h-11 rounded-full border-2 border-slate-700 bg-slate-950/80 p-1 shadow-lg shadow-black/60 flex items-center justify-center shrink-0">
             {/* Soul liquid fill */}
             <div
               className="absolute bottom-1 w-[85%] rounded-b-full bg-gradient-to-t from-sky-500 via-sky-300 to-white transition-all duration-300 shadow-[0_0_15px_rgba(56,189,248,0.7)]"
@@ -85,13 +85,13 @@ export const HUD: React.FC<HUDProps> = ({
           </div>
 
           {/* Masks Array */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-1 sm:gap-1.5 md:gap-2">
             {Array.from({ length: MAX_PLAYER_HEALTH }).map((_, idx) => {
               const isFilled = idx < health;
               return (
                 <div
                   key={idx}
-                  className={`relative w-6 h-8 sm:w-8 sm:h-10 transition-transform duration-200 ${
+                  className={`relative w-5 h-7 sm:w-6 sm:h-8 md:w-8 md:h-10 short:w-5 short:h-7 transition-transform duration-200 ${
                     isFilled ? 'scale-100' : 'scale-90 opacity-40'
                   }`}
                 >
@@ -157,19 +157,19 @@ export const HUD: React.FC<HUDProps> = ({
         </div>
 
         {/* Center: Boss Health Bar (Ornate Filigree Frame) */}
-        <div className="flex flex-col items-center w-64 sm:w-80 md:w-96 px-2">
+        <div className="order-3 w-full sm:order-2 flex flex-col items-center sm:w-60 md:w-80 lg:w-96 px-1 sm:px-2">
           {/* Boss Title & Phase */}
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs sm:text-sm font-bold tracking-widest text-amber-100 font-cinzel uppercase drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
+            <span className="text-[11px] sm:text-xs md:text-sm short:text-xs font-bold tracking-widest text-amber-100 font-cinzel uppercase drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
               {bossName}
             </span>
-            <span className="text-[10px] px-1.5 py-0.5 rounded border border-amber-500/30 bg-amber-950/60 text-amber-300 font-cinzel font-semibold">
+            <span className="text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded border border-amber-500/30 bg-amber-950/60 text-amber-300 font-cinzel font-semibold">
               Phase {bossPhase}
             </span>
           </div>
 
           {/* Health Bar Container */}
-          <div className="relative w-full h-4 sm:h-5 bg-slate-950/90 rounded-sm border border-amber-600/50 p-0.5 shadow-lg shadow-black">
+          <div className="relative w-full h-3 sm:h-4 md:h-5 short:h-3 bg-slate-950/90 rounded-sm border border-amber-600/50 p-0.5 shadow-lg shadow-black">
             {/* Background track ticks */}
             <div className="absolute inset-0 flex justify-between pointer-events-none px-4">
               <div className="w-[1px] h-full bg-slate-800" />
@@ -186,7 +186,7 @@ export const HUD: React.FC<HUDProps> = ({
         </div>
 
         {/* Right: Sound & Action Controls */}
-        <div className="flex items-center gap-2 pointer-events-auto">
+        <div className="order-2 sm:order-3 flex items-center gap-1.5 sm:gap-2 pointer-events-auto">
           {gamepadConnected && (
             <div
               className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-slate-900/90 border border-emerald-500/50 text-emerald-300 text-xs shadow-md"
@@ -202,7 +202,7 @@ export const HUD: React.FC<HUDProps> = ({
 
           <button
             onClick={onOpenControls}
-            className="p-2 rounded bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition cursor-pointer shadow-md"
+            className="p-1.5 sm:p-2 short:p-1.5 rounded bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition cursor-pointer shadow-md"
             title="Contrôles et Guide"
             aria-label="Contrôles"
           >
@@ -210,7 +210,7 @@ export const HUD: React.FC<HUDProps> = ({
           </button>
           <button
             onClick={onToggleMute}
-            className="p-2 rounded bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition cursor-pointer shadow-md"
+            className="p-1.5 sm:p-2 short:p-1.5 rounded bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition cursor-pointer shadow-md"
             title={isMuted ? 'Activer le son' : 'Couper le son'}
             aria-label="Son"
           >
@@ -218,7 +218,7 @@ export const HUD: React.FC<HUDProps> = ({
           </button>
           <button
             onClick={onTogglePause}
-            className="p-2 rounded bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition cursor-pointer shadow-md"
+            className="p-1.5 sm:p-2 short:p-1.5 rounded bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition cursor-pointer shadow-md"
             title={isPaused ? 'Reprendre' : 'Pause'}
             aria-label="Pause"
           >

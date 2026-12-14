@@ -162,7 +162,7 @@ export default function App() {
   };
 
   return (
-    <div className="relative w-screen h-screen overflow-hidden bg-[#040711] select-none font-sans flex items-center justify-center">
+    <div className="fixed inset-0 w-full h-dvh overflow-hidden bg-[#040711] select-none font-sans flex items-center justify-center">
       {/* 16:9 Aspect Ratio Canvas Viewport */}
       <GameCanvas
         engine={engine}
@@ -213,7 +213,7 @@ export default function App() {
       {phase !== 'TITLE' && (
         <button
           onClick={() => setShowTouchControls((prev) => !prev)}
-          className="absolute bottom-3 right-3 z-30 p-2 rounded-full bg-slate-900/70 hover:bg-slate-800 border border-slate-700/60 text-slate-400 hover:text-white transition hidden sm:flex items-center gap-1.5 text-[11px] font-cinzel cursor-pointer"
+          className="absolute bottom-3 right-3 z-30 p-2 rounded-full bg-slate-900/70 hover:bg-slate-800 border border-slate-700/60 text-slate-400 hover:text-white transition hidden lg:flex items-center gap-1.5 text-[11px] font-cinzel cursor-pointer"
           title="Afficher/Masquer les contrôles tactiles"
         >
           <Gamepad2 size={14} />

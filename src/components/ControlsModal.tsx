@@ -14,13 +14,13 @@ export const ControlsModal: React.FC<ControlsModalProps> = ({ isOpen, onClose })
   if (!isOpen) return null;
 
   return (
-    <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/80 select-none backdrop-blur-[2px]">
-      <div className="w-full max-w-2xl rounded-md bg-slate-950 border border-slate-700 p-6 sm:p-8 text-slate-100 shadow-2xl overflow-y-auto max-h-[90vh]">
+    <div className="absolute inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-black/80 select-none backdrop-blur-[2px]">
+      <div className="w-full max-w-2xl rounded-md bg-slate-950 border border-slate-700 p-4 sm:p-8 text-slate-100 shadow-2xl overflow-y-auto max-h-[92dvh]">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-5">
+        <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-4 sm:mb-5">
           <div className="flex items-center gap-2.5">
-            <Swords className="text-amber-400" size={22} />
-            <h3 className="text-xl font-bold font-cinzel text-amber-200 uppercase tracking-wider">
+            <Swords className="text-amber-400 shrink-0" size={20} />
+            <h3 className="text-base sm:text-xl font-bold font-cinzel text-amber-200 uppercase tracking-wider">
               Guide & Raccourcis de Combat
             </h3>
           </div>
